@@ -4,6 +4,9 @@ const navLinks = document.querySelectorAll(".nav a");
 const form = document.querySelector(".contact-form");
 const counters = document.querySelectorAll("[data-count]");
 const revealItems = document.querySelectorAll(".reveal");
+const credentialCards = document.querySelectorAll(".credential-card");
+const credentialTitle = document.querySelector("[data-credential-title]");
+const credentialDetail = document.querySelector("[data-credential-detail]");
 const comparisonToggle = document.querySelector("[data-toggle-comparison]");
 const comparison = document.querySelector(".comparison");
 const comparisonSlider = document.querySelector("[data-comparison-slider]");
@@ -48,6 +51,10 @@ navLinks.forEach((link) => {
   });
 });
 
+revealItems.forEach((item, index) => {
+  item.style.transitionDelay = `${Math.min(index % 6, 5) * 60}ms`;
+});
+
 window.addEventListener("scroll", () => {
   header?.classList.toggle("scrolled", window.scrollY > 24);
 });
@@ -87,6 +94,15 @@ form?.addEventListener("submit", (event) => {
     button.disabled = false;
     form.reset();
   }, 1800);
+});
+
+credentialCards.forEach((card) => {
+  card.addEventListener("click", () => {
+    credentialCards.forEach((item) => item.classList.remove("active"));
+    card.classList.add("active");
+    if (credentialTitle) credentialTitle.textContent = card.dataset.title || "";
+    if (credentialDetail) credentialDetail.textContent = card.dataset.detail || "";
+  });
 });
 
 comparisonToggle?.addEventListener("click", () => {
