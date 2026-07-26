@@ -6,6 +6,7 @@
 - Proposal entry point: `/proposal/`
 - Main redesign demo: `/`
 - Methodology page: `/methodology/`
+- Platform roadmap: `/platform-roadmap/`
 
 ## Recommended Delivery Package
 
@@ -38,3 +39,4 @@ netlify deploy --prod --dir .
 - Replace placeholder trust markers with verified certifications, partners, and client approvals.
 - Record a 3-5 minute walkthrough using `/proposal/` as the starting point.
 - Ask: "Does this direction align with how you'd like R&I Consulting to be presented online?"
+- Larger positioning: "R&I can evolve from a marketing website into a digital platform that attracts leads, supports clients, and reduces administrative work."
