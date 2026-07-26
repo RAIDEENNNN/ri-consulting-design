@@ -14,4 +14,7 @@
   <url><loc>https://example.com/resources/</loc></url>
   <url><loc>https://example.com/methodology/</loc></url>
   <url><loc>https://example.com/platform-roadmap/</loc></url>
+  <url><loc>https://example.com/privacy/</loc></url>
+  <url><loc>https://example.com/cookie-policy/</loc></url>
+  <url><loc>https://example.com/terms/</loc></url>
 </urlset>

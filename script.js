@@ -86,13 +86,36 @@ form?.addEventListener("submit", (event) => {
   event.preventDefault();
   const button = form.querySelector("button");
   const original = button.textContent;
-  button.textContent = "Message Sent";
+  const note = form.querySelector("[data-form-note]");
+  const formData = new FormData(form);
+  const name = formData.get("name") || "";
+  const email = formData.get("email") || "";
+  const company = formData.get("company") || "";
+  const interest = formData.get("interest") || "";
+  const preferredTime = formData.get("preferredTime") || "";
+  const message = formData.get("message") || "";
+  const body = [
+    `Name: ${name}`,
+    `Email: ${email}`,
+    `Company: ${company}`,
+    `Interest: ${interest}`,
+    `Preferred time: ${preferredTime || "Not specified"}`,
+    "",
+    "Message:",
+    message || "Please contact me about this enquiry."
+  ].join("\n");
+  const subject = `Website enquiry from ${company || name || "prospective client"}`;
+  const mailto = `mailto:info@riconsulting.co.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+  button.textContent = "Opening Email";
   button.disabled = true;
+  if (note) note.textContent = "Your email app should open with the enquiry prepared. Review it, then send.";
+  window.location.href = mailto;
 
   window.setTimeout(() => {
     button.textContent = original;
     button.disabled = false;
-    form.reset();
+    if (note) note.textContent = "Submitting opens a prepared email to R&I Consulting so the enquiry can be sent from your own mailbox.";
   }, 1800);
 });
 
