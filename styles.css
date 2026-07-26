@@ -23,6 +23,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 128px;
 }
 
 body {
@@ -238,6 +239,7 @@ textarea {
     var(--panel);
   box-shadow: var(--shadow);
   overflow: hidden;
+  scroll-margin-top: 128px;
 }
 
 .section-shell::after {
@@ -481,12 +483,24 @@ p {
   align-items: center;
   color: rgba(255, 255, 255, 0.82);
   font-weight: 900;
-  font-size: clamp(1rem, 1.7vw, 1.45rem);
+  font-size: clamp(0.82rem, 1.1vw, 1rem);
 }
 
 .logo-strip span:nth-child(3),
 .logo-strip span:nth-child(5) {
-  font-size: 0.86rem;
+  font-size: clamp(0.72rem, 1vw, 0.92rem);
+}
+
+.logo-strip span {
+  min-height: 54px;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  border: 1px solid rgba(151, 185, 220, 0.14);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.035);
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .stats {
@@ -671,11 +685,11 @@ p {
 
 .industry-card {
   position: relative;
-  min-height: 260px;
+  min-height: 340px;
   display: grid;
   align-content: end;
   gap: 10px;
-  padding: 22px;
+  padding: 190px 22px 22px;
   border: 1px solid var(--line);
   border-radius: 8px;
   overflow: hidden;
@@ -688,18 +702,37 @@ p {
 .industry-card::before {
   content: "";
   position: absolute;
-  inset: 0;
-  opacity: 0.78;
+  inset: 0 0 auto;
+  height: 188px;
+  opacity: 0.95;
   background:
-    linear-gradient(180deg, transparent 0 26%, rgba(2, 8, 18, 0.96) 88%),
+    linear-gradient(180deg, rgba(2, 8, 18, 0.02), rgba(2, 8, 18, 0.88)),
     radial-gradient(circle at 72% 18%, rgba(38, 109, 255, 0.52), transparent 24%),
     repeating-linear-gradient(90deg, transparent 0 38px, rgba(255, 255, 255, 0.1) 39px 40px),
     linear-gradient(135deg, #123552, #061523);
+  pointer-events: none;
+}
+
+.industry-card::after {
+  content: "";
+  position: absolute;
+  top: 28px;
+  right: 30px;
+  width: 130px;
+  height: 96px;
+  border: 1px solid rgba(34, 167, 255, 0.35);
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, transparent 0 16%, rgba(255, 255, 255, 0.16) 17% 18%, transparent 19%),
+    repeating-linear-gradient(0deg, transparent 0 18px, rgba(255, 255, 255, 0.11) 19px 20px),
+    linear-gradient(135deg, rgba(34, 167, 255, 0.24), rgba(2, 8, 18, 0.42));
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
 }
 
 .industry-card.healthcare::before {
   background:
-    linear-gradient(180deg, transparent 0 26%, rgba(2, 8, 18, 0.96) 88%),
+    linear-gradient(180deg, rgba(2, 8, 18, 0.02), rgba(2, 8, 18, 0.88)),
     radial-gradient(circle at 52% 34%, rgba(34, 215, 255, 0.4), transparent 21%),
     linear-gradient(45deg, transparent 46%, rgba(255, 255, 255, 0.18) 47% 53%, transparent 54%),
     linear-gradient(135deg, #0d3c4a, #061523);
@@ -707,9 +740,44 @@ p {
 
 .industry-card.energy::before {
   background:
-    linear-gradient(180deg, transparent 0 26%, rgba(2, 8, 18, 0.96) 88%),
+    linear-gradient(180deg, rgba(2, 8, 18, 0.02), rgba(2, 8, 18, 0.88)),
     repeating-linear-gradient(90deg, transparent 0 30px, rgba(34, 167, 255, 0.2) 31px 33px),
     linear-gradient(135deg, #102b39, #081827);
+}
+
+.industry-card.government::after {
+  border-radius: 0;
+  background:
+    linear-gradient(90deg, transparent 0 18%, rgba(255, 255, 255, 0.22) 19% 21%, transparent 22% 40%, rgba(255, 255, 255, 0.2) 41% 43%, transparent 44%),
+    linear-gradient(180deg, rgba(34, 167, 255, 0.18), rgba(3, 14, 25, 0.7));
+}
+
+.industry-card.healthcare::after {
+  border-radius: 50%;
+  background:
+    linear-gradient(90deg, transparent 42%, rgba(255, 255, 255, 0.75) 43% 57%, transparent 58%),
+    linear-gradient(0deg, transparent 42%, rgba(255, 255, 255, 0.75) 43% 57%, transparent 58%),
+    rgba(38, 109, 255, 0.28);
+}
+
+.industry-card.education::after {
+  clip-path: polygon(50% 0, 100% 34%, 82% 42%, 82% 76%, 50% 96%, 18% 76%, 18% 42%, 0 34%);
+  background: linear-gradient(135deg, rgba(34, 167, 255, 0.54), rgba(37, 109, 255, 0.18));
+}
+
+.industry-card.retail::after {
+  border-radius: 10px 10px 24px 24px;
+  background:
+    linear-gradient(90deg, transparent 18%, rgba(255, 255, 255, 0.22) 19% 21%, transparent 22% 78%, rgba(255, 255, 255, 0.22) 79% 81%, transparent 82%),
+    linear-gradient(180deg, rgba(34, 167, 255, 0.38), rgba(3, 14, 25, 0.52));
+}
+
+.industry-card.energy::after {
+  background:
+    radial-gradient(circle at 50% 16%, rgba(34, 215, 255, 0.85) 0 6px, transparent 7px),
+    linear-gradient(90deg, transparent 46%, rgba(255, 255, 255, 0.2) 47% 53%, transparent 54%),
+    repeating-linear-gradient(0deg, transparent 0 14px, rgba(34, 167, 255, 0.16) 15px 17px),
+    rgba(37, 109, 255, 0.18);
 }
 
 .industry-card b,
@@ -722,6 +790,10 @@ p {
 .industry-card b {
   color: #fff;
   font-size: 1.25rem;
+}
+
+.industry-card span {
+  max-width: 34rem;
 }
 
 .industry-card a {
@@ -769,6 +841,9 @@ p {
 .operations-visual {
   min-height: 390px;
   padding: 34px;
+  display: grid;
+  align-content: start;
+  gap: 26px;
 }
 
 .screen-wall {
@@ -779,11 +854,59 @@ p {
 }
 
 .screen-wall span {
+  position: relative;
   border: 1px solid rgba(67, 181, 255, 0.34);
   background:
     linear-gradient(90deg, transparent 0 30%, rgba(42, 184, 255, 0.3) 30% 32%, transparent 32%),
     linear-gradient(180deg, rgba(28, 107, 185, 0.45), rgba(3, 15, 27, 0.8));
   box-shadow: inset 0 0 24px rgba(34, 167, 255, 0.18);
+}
+
+.screen-wall span::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 18px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), transparent);
+  box-shadow: 0 28px 0 rgba(34, 167, 255, 0.32), 0 56px 0 rgba(34, 167, 255, 0.18);
+}
+
+.screen-wall span::after {
+  content: "";
+  position: absolute;
+  right: 20px;
+  bottom: 22px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 3px solid rgba(34, 167, 255, 0.55);
+  border-left-color: rgba(34, 197, 94, 0.75);
+}
+
+.soc-console {
+  position: relative;
+  z-index: 1;
+  width: min(360px, 55%);
+  padding: 18px;
+  border: 1px solid rgba(96, 155, 213, 0.3);
+  border-radius: 8px;
+  background: rgba(3, 14, 25, 0.68);
+}
+
+.soc-console span,
+.soc-console small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.soc-console b {
+  display: block;
+  margin: 4px 0;
+  color: #fff;
+  font-size: 2rem;
 }
 
 .operator {
@@ -1243,6 +1366,8 @@ p {
 
 .thumb {
   min-height: 210px;
+  width: 100%;
+  isolation: isolate;
 }
 
 .thumb::before,
@@ -1261,6 +1386,21 @@ p {
     linear-gradient(135deg, #1c2e42, #071521);
 }
 
+.thumb.bank::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 150px;
+  height: 96px;
+  border: 1px solid rgba(34, 167, 255, 0.45);
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, transparent 0 17%, rgba(255, 255, 255, 0.18) 18% 20%, transparent 21% 48%, rgba(255, 255, 255, 0.16) 49% 51%, transparent 52%),
+    linear-gradient(180deg, rgba(34, 167, 255, 0.2), rgba(2, 8, 18, 0.58));
+  transform: translate(-50%, -50%);
+}
+
 .thumb.health::before,
 .thumb.shield::before,
 .thumb.compliance::before {
@@ -1268,6 +1408,29 @@ p {
     radial-gradient(circle at 50% 48%, transparent 0 32px, rgba(38, 109, 255, 0.9) 33px 35px, transparent 36px),
     linear-gradient(45deg, transparent 45%, rgba(31, 176, 255, 0.35) 46% 54%, transparent 55%),
     linear-gradient(135deg, #0d2f47, #0a1420);
+}
+
+.thumb.health::after,
+.thumb.shield::after,
+.thumb.compliance::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 4px solid rgba(37, 109, 255, 0.95);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 35px rgba(34, 167, 255, 0.3);
+}
+
+.thumb.health::after {
+  border-radius: 10px;
+  background:
+    linear-gradient(90deg, transparent 42%, rgba(255, 255, 255, 0.76) 43% 57%, transparent 58%),
+    linear-gradient(0deg, transparent 42%, rgba(255, 255, 255, 0.76) 43% 57%, transparent 58%),
+    rgba(37, 109, 255, 0.16);
 }
 
 .thumb.city::before {
@@ -1278,12 +1441,39 @@ p {
     linear-gradient(135deg, #071521, #123956);
 }
 
+.thumb.city::after {
+  content: "";
+  position: absolute;
+  inset: auto 32px 32px;
+  height: 86px;
+  background:
+    linear-gradient(90deg, rgba(34, 167, 255, 0.5) 0 5%, transparent 5% 14%, rgba(34, 167, 255, 0.32) 14% 19%, transparent 19% 34%, rgba(34, 167, 255, 0.48) 34% 39%, transparent 39% 56%, rgba(34, 167, 255, 0.32) 56% 62%, transparent 62% 80%, rgba(34, 167, 255, 0.42) 80% 86%, transparent 86%),
+    linear-gradient(180deg, transparent 0 25%, rgba(255, 255, 255, 0.14) 26% 28%, transparent 29% 55%, rgba(255, 255, 255, 0.1) 56% 58%, transparent 59%);
+}
+
 .thumb.cloud::before {
   background:
     radial-gradient(circle at 42% 48%, rgba(38, 109, 255, 0.74) 0 48px, transparent 49px),
     radial-gradient(circle at 58% 48%, rgba(38, 109, 255, 0.74) 0 58px, transparent 59px),
     radial-gradient(circle at 50% 40%, rgba(34, 215, 255, 0.62) 0 42px, transparent 43px),
     linear-gradient(135deg, #061523, #0b2b43);
+}
+
+.thumb.cloud::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 150px;
+  height: 82px;
+  border-radius: 42px;
+  background:
+    radial-gradient(circle at 35% 40%, rgba(34, 167, 255, 0.92) 0 36px, transparent 37px),
+    radial-gradient(circle at 55% 34%, rgba(38, 109, 255, 0.92) 0 44px, transparent 45px),
+    radial-gradient(circle at 70% 54%, rgba(37, 109, 255, 0.82) 0 38px, transparent 39px),
+    rgba(34, 167, 255, 0.55);
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 28px rgba(34, 167, 255, 0.28));
 }
 
 .tabs {
@@ -1363,7 +1553,7 @@ p {
     #071521;
 }
 
-.city {
+.threat-map .map-city {
   position: absolute;
   min-height: 30px;
   display: inline-flex;
@@ -1377,7 +1567,7 @@ p {
   font-weight: 800;
 }
 
-.city::before {
+.threat-map .map-city::before {
   content: "";
   width: 7px;
   height: 7px;
