@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.com/</loc></url>
+  <url><loc>https://example.com/services/</loc></url>
+  <url><loc>https://example.com/services/penetration-testing/</loc></url>
+  <url><loc>https://example.com/services/cloud-security/</loc></url>
+  <url><loc>https://example.com/services/digital-forensics/</loc></url>
+  <url><loc>https://example.com/services/grc/</loc></url>
+  <url><loc>https://example.com/services/soc/</loc></url>
+  <url><loc>https://example.com/services/threat-intelligence/</loc></url>
+  <url><loc>https://example.com/case-studies/financial-institution/</loc></url>
+  <url><loc>https://example.com/about/</loc></url>
+  <url><loc>https://example.com/careers/</loc></url>
+  <url><loc>https://example.com/resources/</loc></url>
+  <url><loc>https://example.com/methodology/</loc></url>
+</urlset>
